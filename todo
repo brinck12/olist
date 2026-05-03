@@ -1,0 +1,72 @@
+A Projekt To-Do Listája (Javasolt felépítés)
+Itt az ellenőrzőlistád a konkrét feladathoz. A logika a lényeg, a kódolás a te feladatod lesz.
+
+1. Fázis: Adatmérnöki Alapok (Data Ingestion)
+
+[X] Hozz létre egy data/raw mappát, és mozgasd bele a letöltött Kaggle CSV fájlokat.
+
+[X] Készíts egy Jupyter Notebookot (pl. 01_database_setup.ipynb).
+
+[X] Írj Python kódot (pandas és az sqlite3 vagy sqlalchemy könyvtárak segítségével), amely beolvassa a CSV fájlokat, majd letárolja őket táblaként egy lokális, olist.sqlite nevű adatbázis fájlban.
+
+[X] Készíts (vagy keress az interneten) egy adatbázis sémát (ERD - Entity-Relationship Diagram). Pontosan értened kell, hogyan kapcsolódik a Customers tábla az Orders táblához, és az Order_items a Products táblához.
+
+[X] Vizsgáld meg az adatokat: azonosítsd be, mi a különbség a customer_id és a customer_unique_id között (ez egy klasszikus csapda az Olist adathalmaznál!).
+
+2. Fázis: Felfedező Adatanalízis (EDA) SQL használatával
+
+[X] Készíts egy új notebookot (pl. 02_exploratory_analysis.ipynb), és csatlakozz az SQLite adatbázisodhoz.
+
+[X] Írj egy SQL lekérdezést, amely megszámolja, pontosan hány darab egyedi vásárló van a platformon.
+
+[X] Írj SQL szűrést (WHERE záradék), amely kizárja az elemzésből a 'canceled' (törölt) és az 'unavailable' (nem elérhető) státuszú rendeléseket.
+
+[X] Használj többszörös JOIN-t a tranzakciós táblák összekötésére, és számold ki SQL-ben az átlagos kosárértéket (Average Order Value).
+
+3. Fázis: Haladó SQL - Kohorsz Logika és Késések (A projekt magja)
+
+[X] Írj egy Ablakfüggvényt (Window Function, pl. MIN() OVER (PARTITION BY...)), ami minden customer_unique_id-hez megkeresi a legelső vásárlásának hónapját. Ez lesz az ő "Akvizíciós Kohorsza".
+
+[X] Írj egy másik SQL lekérdezést (vagy adj hozzá egy oszlopot), ami kiszámítja dátumfüggvények segítségével az eltérést napokban az eredetileg becsült kiszállítási idő (order_estimated_delivery_date) és a tényleges kiszállítás (order_delivered_customer_date) között.
+
+[X] Szervezd a fenti komplex lekérdezéseket átlátható CTE-kbe (Common Table Expressions - a WITH kulcsszóval).
+
+[X] Csatlakoztasd a végső lekérdezésedhez a vásárlói értékelések (reviews) táblát, hogy lásd a leadott 1-5 csillagos értékeléseket.
+
+4. Fázis: Adatmanipuláció és Aggregáció (Python & Pandas)
+
+[X] A 3. fázisban elkészített hosszú, komplex SQL lekérdezésed eredményét olvasd be egyből egy Pandas DataFrame-be (pd.read_sql_query).
+
+[X] Használd a Pandas pivot_table funkcióját, hogy az adatokat mátrix formátumba rendezd: Sorok (Akvizíciós hónap), Oszlopok (Eltelt hónapok száma), Értékek (Visszatért, aktív vásárlók aránya).
+
+[X] Futtass egy statisztikai korrelációt (pl. Pearson korreláció a scipy.stats segítségével) a "késés napokban" és az "átlagos csillagok száma" oszlopok között, hogy matematikailag is igazold az üzleti feltételezést.
+
+[X] Mentsd le az elemzésre kész, letisztított, aggregált tábláidat a data/processed mappába (ezeket majd fel lehet tölteni GitHubra is, ha kicsik).
+
+5. Fázis: Adatos Történetmesélés és Vizualizáció (Python: Matplotlib & Seaborn)
+
+[ ] Importáld a Matplotlib és Seaborn könyvtárakat a notebookba.
+
+[ ] Építs egy hőtérképet (Heatmap) Seaborn segítségével, amely vizuálisan ábrázolja a Kohorsz elemzés (lemorzsolódás) mátrixát, gyönyörű színátmenettel.
+
+[ ] Készíts egy ábrát (pl. Bar chart vagy Scatter plot), amely egyértelműen kommunikálja, hogyan húzza le a késedelmes szállítás a vásárlói elégedettséget (csillagokat).
+
+[ ] Mentsd le a grafikonokat képfájlként (pl. PNG), hogy később a repozitóriumba a README fájlhoz tudd csatolni őket.
+
+6. Fázis: Dokumentáció és Publikálás (A Recruiter kedvéért)
+
+[ ] Nézd át a Jupyter Notebookjaidat: töröld a felesleges hibaüzenetes cellákat, a nyomtatási teszteket (print(df.head())), és írj Markdown cellákat a kódblokkok fölé, amik elmagyarázzák, hogy az adott kód miért íródott.
+
+[ ] Készíts a repozitóriumod gyökerébe egy profi README.md fájlt.
+
+[ ] A README tartalmazza:
+
+A projekt üzleti célját.
+
+Az adatbázis sémáját (beillesztett képként).
+
+A 3 legfontosabb "Business Insight"-ot (pl. "A szállítási késedelem 15%-kal rontja a retenciót").
+
+A Tableau Dashboardod publikus linkjét.
+
+[ ] Futtasd a terminálban: git add., git commit -m "Projekt befejezése és dokumentáció", git push.
